@@ -2,6 +2,7 @@
   "name": "weatherwise",
   "version": "1.0.0",
   "private": true,
+  "type": "module",
   "description": "WeatherWise — current conditions, hourly and 7-day forecasts, and verified weather alerts.",
   "engines": {
     "node": ">=20.11"
@@ -15,8 +16,15 @@
     "start": "npm start --prefix server",
     "test": "npm test --prefix server"
   },
+  "dependencies": {
+    "cors": "^2.8.6",
+    "dotenv": "^18.0.10",
+    "express": "^5.3.0",
+    "express-rate-limit": "^8.7.6",
+    "helmet": "^9.0.0",
+    "zod": "^4.6.7"
+  },
   "devDependencies": {
     "concurrently": "^9.2.1"
   }
 }
-
