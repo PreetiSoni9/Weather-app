@@ -1,0 +1,24 @@
+{
+  "name": "weatherwise-server",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "WeatherWise backend — validates requests, coordinates providers, normalises responses.",
+  "main": "src/index.js",
+  "engines": {
+    "node": ">=20.11"
+  },
+  "scripts": {
+    "start": "node src/index.js",
+    "dev": "node --watch src/index.js",
+    "test": "node --test \"test/**/*.test.js\""
+  },
+  "dependencies": {
+    "cors": "^2.8.6",
+    "dotenv": "^18.0.10",
+    "express": "^5.3.0",
+    "express-rate-limit": "^8.7.6",
+    "helmet": "^9.0.0",
+    "zod": "^4.6.7"
+  }
+}

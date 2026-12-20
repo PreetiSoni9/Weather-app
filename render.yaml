@@ -1,0 +1,26 @@
+# Render blueprint — single service that serves both the API and the built frontend.
+# Create the service from this file (Render dashboard → New → Blueprint).
+services:
+  - type: web
+    name: weatherwise
+    runtime: node
+    plan: free
+    buildCommand: npm run setup && npm run build
+    startCommand: npm start
+    healthCheckPath: /api/health
+    envVars:
+      - key: NODE_VERSION
+        value: 22.14.0
+      - key: NODE_ENV
+        value: production
+      - key: WEATHER_PROVIDER
+        value: auto
+      # Set this in the Render dashboard (sync: false keeps it out of git).
+      - key: WEATHERAPI_KEY
+        sync: false
+      # Same-origin in this setup, so no cross-origin callers are needed.
+      - key: ALLOWED_ORIGINS
+        value: ""
+      # Replace with a real contact address for NOAA/NWS API etiquette.
+      - key: NWS_USER_AGENT
+        value: WeatherWise/1.0 (weather app; contact: support@weatherwise.example)
