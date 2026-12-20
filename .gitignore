@@ -34,3 +34,4 @@ coverage/
 # misc
 .cache/
 .tmp/
+.vercel

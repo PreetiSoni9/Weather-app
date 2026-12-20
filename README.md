@@ -2,6 +2,8 @@
 
 A responsive weather web app: current conditions, a 24-hour forecast, a 7-day forecast, city search, and **official** severe-weather alerts — built from the PRD (`WeatherWise_PRD_with_Architecture`).
 
+**Live:** <https://weatherwise-nu-eight.vercel.app> · **Repository:** <https://github.com/PreetiSoni9/Weather-app>
+
 <p>
   <img src="docs/screenshot-desktop.png" alt="WeatherWise desktop view" width="720" />
 </p>
@@ -50,7 +52,8 @@ Weather-app/
 ├── server/                      Express API (ESM)
 │   ├── src/
 │   │   ├── app.js               express app (helmet, cors, rate limit, routes, static SPA)
-│   │   ├── index.js             wiring + graceful shutdown
+│   │   ├── bootstrap.js         wires config, providers, caches and the app (shared entry)
+│   │   ├── index.js             standalone server + graceful shutdown
 │   │   ├── config.js            env parsing/validation
 │   │   ├── lib/                 cache, http client (timeout+retry), errors, condition maps
 │   │   ├── middleware/          zod validation, error handler
@@ -67,8 +70,10 @@ Weather-app/
 │       └── components/          SearchBar, CurrentWeatherCard, HourlyForecast,
 │                                DailyForecast, AlertsPanel, Skeleton, ErrorState,
 │                                WeatherIcon, UiIcon
+├── api/                         Vercel serverless entry point (wraps the Express app)
 ├── docs/                        screenshots
 ├── render.yaml                  single-service Render blueprint
+├── vercel.json                  Vercel build + /api/* rewrite config
 └── .env.example                 backend configuration template
 ```
 
@@ -187,23 +192,33 @@ Manual/UI checks performed: live weather from both providers, geolocation-denied
 
 ## Deployment
 
-**Option A — single service (recommended, matches `render.yaml`).** The Express server serves the built SPA and the API on one origin, so there is no CORS setup.
+### Vercel (current production — single project, frontend + API)
+
+Live at <https://weatherwise-nu-eight.vercel.app>. One Vercel project serves the static SPA (`web/dist`) and the API as a Node serverless function (`api/index.js`, which wraps the same Express app through `server/src/bootstrap.js`). `vercel.json` defines the install/build commands, output directory, and the `/api/*` → `/api` rewrite. Caches live at module scope, so they persist across invocations on a warm function instance.
+
+- **Environment variables** (Project → Settings → Environment Variables): `WEATHER_PROVIDER=auto`, `FORECAST_DAYS=7`, `NWS_USER_AGENT=WeatherWise/1.0 (https://github.com/PreetiSoni9/Weather-app)`. Add `WEATHERAPI_KEY` there, then redeploy, to switch the primary provider to WeatherAPI.
+- **Redeploy from this repo:** `npx vercel deploy --prod` (after `npx vercel link --project weatherwise` once). Connect the Vercel project to `PreetiSoni9/Weather-app` in the Vercel dashboard to deploy automatically on every push to `main`.
+
+### Render / any Node host (single service)
+
+The Express server can also serve the built SPA and the API on one origin (`render.yaml` is ready):
 
 ```bash
-npm run build        # produces web/dist (committed output is ignored by git)
-npm start            # NODE_ENV=production, serve everything on $PORT
+npm run build        # produces web/dist (build output is git-ignored)
+npm start            # NODE_ENV=production, serves everything on $PORT
 ```
 
-On Render: *New → Blueprint* → pick the repo → set `WEATHERAPI_KEY` when prompted. `render.yaml` builds `web` and starts the server; `GET /api/health` is the health check.
+On Render: *New → Blueprint* → pick this repo → set `WEATHERAPI_KEY` when prompted. `GET /api/health` is the health check.
 
-**Option B — split (Vercel frontend + Render backend, as the PRD suggests).**
-1. Deploy `server/` (or the repo with `npm start`) to Render; note the URL, e.g. `https://weatherwise-api.onrender.com`.
+### Split deployment
+
+1. Deploy the backend (`npm start`) on Render/other host; note the URL, e.g. `https://weatherwise-api.onrender.com`.
 2. Deploy `web/` on Vercel with root directory `web`, build `npm run build`, output `dist`, and env `VITE_API_BASE_URL=https://weatherwise-api.onrender.com`.
-3. Set `ALLOWED_ORIGINS=https://<your-vercel-app>.vercel.app` on the backend.
+3. Set `ALLOWED_ORIGINS=https://<your-frontend>.vercel.app` on the backend.
 
 ## Security & privacy notes
 
-- **Rotate the credentials that were shared in the PRD document.** The WeatherAPI key, GitHub PAT (`github_pat_…`) and Vercel token (`vcp_…`) were distributed in plain text and must be treated as compromised: revoke them at github.com/settings/tokens and vercel.com/account/tokens, and issue new ones. None of them are stored in this repository.
+- **Rotate the credentials that were shared in the PRD document.** The WeatherAPI key, GitHub PAT (`github_pat_…`) and Vercel token (`vcp_…`) were distributed in plain text and must be treated as compromised: revoke them at github.com/settings/tokens and vercel.com/account/tokens, and issue new ones. None of them are stored in this repository or in Vercel's environment variables.
 - Provider secrets live only in `.env` / host environment variables; `.env*` is git-ignored (`.env.example` is safe to commit).
 - The browser never talks to a provider directly — rate limits, validation and normalisation sit on the server.
 - HTTPS is required for browser geolocation in production (localhost counts as a secure context).
