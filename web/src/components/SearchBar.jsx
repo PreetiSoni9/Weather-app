@@ -111,7 +111,7 @@ export function SearchBar({ onSelect }) {
   return (
     <div ref={rootRef} className="relative w-full">
       <div className="relative">
-        <UiIcon name="search" className="pointer-events-none absolute top-1/2 left-4 h-5 w-5 -translate-y-1/2 text-slate-400" />
+        <UiIcon name="search" className="pointer-events-none absolute top-1/2 left-4 h-5 w-5 -translate-y-1/2 text-sky-300/70" />
         <input
           ref={inputRef}
           type="text"
@@ -128,7 +128,7 @@ export function SearchBar({ onSelect }) {
           onChange={(event) => setQuery(event.target.value)}
           onFocus={() => trimmed.length >= 2 && setOpen(true)}
           onKeyDown={handleKeyDown}
-          className="w-full rounded-2xl border border-white/10 bg-white/[0.07] py-3.5 pr-12 pl-12 text-base text-slate-100 placeholder:text-slate-400 transition outline-none focus:border-sky-300/60 focus:bg-white/[0.1]"
+          className="w-full rounded-2xl border border-sky-200/15 bg-[#06142f]/70 py-3.5 pr-12 pl-12 text-base text-sky-50 placeholder:text-slate-400 transition outline-none focus:border-sky-300/60 focus:bg-[#0a1d40]/80 focus:ring-4 focus:ring-sky-400/10"
         />
         {query && (
           <button
@@ -138,7 +138,7 @@ export function SearchBar({ onSelect }) {
               inputRef.current?.focus();
             }}
             aria-label="Clear search"
-            className="absolute top-1/2 right-2 -translate-y-1/2 rounded-xl p-2 text-slate-400 transition hover:bg-white/10 hover:text-white"
+            className="absolute top-1/2 right-2 -translate-y-1/2 rounded-xl p-2 text-slate-400 transition hover:bg-sky-300/10 hover:text-white"
           >
             <UiIcon name="close" className="h-4 w-4" />
           </button>
@@ -146,7 +146,7 @@ export function SearchBar({ onSelect }) {
       </div>
 
       {showPopup && (
-        <div className="animate-fade-in absolute inset-x-0 top-full z-30 mt-2 overflow-hidden rounded-2xl border border-white/10 bg-slate-900/95 shadow-2xl backdrop-blur-xl">
+        <div className="animate-fade-in absolute inset-x-0 top-full z-30 mt-2 overflow-hidden rounded-2xl border border-sky-200/15 bg-[#05122b]/95 shadow-[0_30px_80px_-20px_rgba(2,8,23,0.95)] backdrop-blur-xl">
           {showLoadingRow && (
             <p className="flex items-center gap-3 px-4 py-4 text-sm text-slate-300">
               <span className="h-4 w-4 animate-spin rounded-full border-2 border-sky-300 border-t-transparent" aria-hidden="true" />
@@ -180,7 +180,7 @@ export function SearchBar({ onSelect }) {
                   }}
                   onMouseEnter={() => setActiveIndex(index)}
                   className={`flex cursor-pointer items-center gap-3 px-4 py-3 text-sm transition ${
-                    index === activeIndex ? 'bg-sky-400/15' : ''
+                    index === activeIndex ? 'bg-sky-400/15' : 'hover:bg-sky-300/[0.06]'
                   }`}
                 >
                   <UiIcon name="mapPin" className="h-4 w-4 shrink-0 text-sky-300" />
@@ -197,7 +197,7 @@ export function SearchBar({ onSelect }) {
           )}
 
           {status === 'loading' && results.length > 0 && (
-            <p className="border-t border-white/10 px-4 py-2 text-xs text-slate-400" aria-live="polite">
+            <p className="border-t border-sky-200/10 px-4 py-2 text-xs text-slate-400" aria-live="polite">
               Updating results…
             </p>
           )}

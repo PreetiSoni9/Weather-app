@@ -120,29 +120,30 @@ export function severityStyle(key) {
   return SEVERITY_STYLES[key] || SEVERITY_STYLES.unknown;
 }
 
-/** Sky gradient accents keyed by semantic condition icon. */
+/** Sky gradient accents keyed by semantic condition icon. All variants stay
+ *  within a deep-blue family so the app keeps one coherent blue identity. */
 export function skyTheme(icon, isDay = true) {
   switch (icon) {
     case 'clear':
       return isDay
-        ? 'from-sky-500/35 via-blue-600/15 to-slate-950'
-        : 'from-indigo-700/35 via-slate-900/30 to-slate-950';
+        ? 'from-sky-400/35 via-blue-700/25 to-[#020817]'
+        : 'from-blue-700/35 via-[#0a1c42]/45 to-[#020817]';
     case 'partly-cloudy':
       return isDay
-        ? 'from-sky-500/25 via-slate-800/20 to-slate-950'
-        : 'from-indigo-800/30 via-slate-900/20 to-slate-950';
+        ? 'from-sky-500/25 via-blue-800/25 to-[#020817]'
+        : 'from-indigo-700/25 via-blue-900/30 to-[#020817]';
     case 'rain':
     case 'drizzle':
     case 'heavy-rain':
-      return 'from-slate-600/35 via-blue-900/25 to-slate-950';
+      return 'from-cyan-600/25 via-blue-900/35 to-[#020817]';
     case 'thunder':
-      return 'from-violet-700/35 via-slate-800/25 to-slate-950';
+      return 'from-indigo-600/30 via-blue-900/35 to-[#020817]';
     case 'snow':
     case 'sleet':
-      return 'from-cyan-700/30 via-slate-800/20 to-slate-950';
+      return 'from-cyan-400/20 via-blue-800/25 to-[#020817]';
     case 'fog':
-      return 'from-slate-500/30 via-slate-800/20 to-slate-950';
+      return 'from-slate-500/20 via-blue-900/30 to-[#020817]';
     default:
-      return 'from-slate-700/35 via-slate-900/25 to-slate-950';
+      return 'from-blue-600/30 via-[#081b3f]/45 to-[#020817]';
   }
 }

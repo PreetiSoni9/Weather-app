@@ -45,7 +45,7 @@
   }
 
   body {
-    @apply min-h-dvh bg-slate-950 text-slate-100 antialiased;
+    @apply min-h-dvh bg-[#020817] text-slate-100 antialiased;
     font-family: var(--font-sans);
   }
 
@@ -60,12 +60,39 @@
 
 @layer components {
   .card {
-    @apply rounded-3xl border border-white/10 bg-white/[0.055] shadow-[0_20px_60px_-25px_rgba(0,0,0,0.7)] backdrop-blur-xl;
+    @apply relative overflow-hidden rounded-3xl border border-sky-200/[0.13] backdrop-blur-2xl;
+    background:
+      linear-gradient(158deg, rgba(30, 68, 130, 0.52) 0%, rgba(9, 25, 58, 0.82) 46%, rgba(5, 14, 34, 0.9) 100%);
+    box-shadow:
+      0 30px 80px -38px rgba(2, 8, 23, 0.95),
+      inset 0 1px 0 rgba(255, 255, 255, 0.08),
+      inset 0 -1px 0 rgba(125, 211, 252, 0.04);
+  }
+
+  .card::after {
+    content: '';
+    position: absolute;
+    inset: 0 12% auto;
+    height: 1px;
+    pointer-events: none;
+    background: linear-gradient(90deg, transparent, rgba(186, 230, 253, 0.5), transparent);
   }
 
   .chip {
-    @apply inline-flex items-center gap-1.5 rounded-full border border-white/10 bg-white/[0.06] px-2.5 py-1 text-xs font-medium text-slate-200;
+    @apply inline-flex items-center gap-1.5 rounded-full border border-sky-200/15 bg-sky-400/10 px-2.5 py-1 text-xs font-medium text-sky-100;
   }
+
+  .btn-glass {
+    @apply inline-flex items-center justify-center gap-2 rounded-xl border border-sky-200/15 bg-white/[0.055] font-semibold text-sky-50 transition hover:border-sky-200/25 hover:bg-sky-300/10 hover:text-white disabled:cursor-not-allowed disabled:opacity-50;
+  }
+}
+
+/* Faint dot texture behind the content. */
+.bg-grid {
+  background-image: radial-gradient(rgba(125, 211, 252, 0.16) 1px, transparent 1px);
+  background-size: 26px 26px;
+  mask-image: linear-gradient(to bottom, rgba(0, 0, 0, 0.65), transparent 70%);
+  -webkit-mask-image: linear-gradient(to bottom, rgba(0, 0, 0, 0.65), transparent 70%);
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -82,12 +109,12 @@
 /* Slim scrollbar for the hourly strip */
 .hourly-scroll {
   scrollbar-width: thin;
-  scrollbar-color: rgba(255, 255, 255, 0.22) transparent;
+  scrollbar-color: rgba(125, 211, 252, 0.32) transparent;
 }
 .hourly-scroll::-webkit-scrollbar {
   height: 6px;
 }
 .hourly-scroll::-webkit-scrollbar-thumb {
-  background: rgba(255, 255, 255, 0.22);
+  background: rgba(125, 211, 252, 0.32);
   border-radius: 999px;
 }

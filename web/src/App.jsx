@@ -180,98 +180,119 @@ export default function App() {
 
   return (
     <div className="relative min-h-dvh overflow-x-hidden">
-      <div aria-hidden="true" className={`pointer-events-none fixed inset-0 -z-10 bg-linear-to-b ${theme} transition-colors duration-700`} />
+      {/* Deep navy base, condition-tinted sky, and soft aurora glows. */}
+      <div aria-hidden="true" className="pointer-events-none fixed inset-0 -z-20 bg-[#020817]" />
       <div
         aria-hidden="true"
-        className="pointer-events-none fixed inset-0 -z-10 bg-slate-950/40"
+        className={`pointer-events-none fixed inset-0 -z-10 bg-linear-to-b ${theme} transition-colors duration-700`}
+      />
+      <div
+        aria-hidden="true"
+        className="pointer-events-none fixed inset-0 -z-10"
         style={{
           backgroundImage:
-            'radial-gradient(circle at 20% 0%, rgba(56,189,248,0.14), transparent 45%), radial-gradient(circle at 85% 15%, rgba(129,140,248,0.12), transparent 40%)',
+            'radial-gradient(ellipse 90% 55% at 50% -12%, rgba(56, 189, 248, 0.26), transparent 62%), radial-gradient(ellipse 55% 45% at 100% 8%, rgba(37, 99, 235, 0.22), transparent 60%), radial-gradient(ellipse 45% 40% at 0% 35%, rgba(99, 102, 241, 0.15), transparent 60%)',
         }}
       />
+      <div aria-hidden="true" className="bg-grid pointer-events-none fixed inset-0 -z-10 opacity-50" />
 
       <div className="relative z-10 mx-auto w-full max-w-5xl px-4 pb-16 sm:px-6">
-        <header className="pt-5 sm:pt-7">
+        <header className="pt-5 sm:pt-8">
           <div className="flex items-center justify-between gap-3">
-            <div className="flex items-center gap-3">
-            <span className="flex h-10 w-10 items-center justify-center rounded-2xl bg-sky-400/15 ring-1 ring-sky-300/30">
-              <svg viewBox="0 0 32 32" className="h-7 w-7" aria-hidden="true">
-                <circle cx="21" cy="11" r="5" fill="#fcd34d" />
-                <path d="M7 23a4.5 4.5 0 0 1 .7-8.95A6.5 6.5 0 0 1 20 15a4 4 0 0 1 .6 7.95H7z" fill="#e8eefc" />
-              </svg>
-            </span>
-            <div>
-              <p className="text-lg leading-tight font-bold tracking-tight text-white">WeatherWise</p>
-              <p className="hidden text-xs text-slate-400 sm:block">Local weather, clearly.</p>
+            <div className="flex min-w-0 items-center gap-3">
+              <span className="relative flex h-11 w-11 shrink-0 items-center justify-center overflow-hidden rounded-2xl bg-linear-to-br from-sky-400/25 via-blue-500/20 to-blue-700/25 shadow-[0_10px_30px_-10px_rgba(56,189,248,0.6)] ring-1 ring-sky-300/30">
+                <span className="absolute inset-x-1 top-0 h-px bg-linear-to-r from-transparent via-sky-200/70 to-transparent" />
+                <svg viewBox="0 0 32 32" className="h-7 w-7" aria-hidden="true">
+                  <circle cx="21" cy="11" r="5" fill="#fcd34d" />
+                  <path d="M7 23a4.5 4.5 0 0 1 .7-8.95A6.5 6.5 0 0 1 20 15a4 4 0 0 1 .6 7.95H7z" fill="#e8eefc" />
+                </svg>
+              </span>
+              <div className="min-w-0">
+                <p className="truncate text-xl leading-tight font-bold tracking-tight text-white">
+                  Weather<span className="text-sky-300">Wise</span>
+                </p>
+                <p className="hidden text-xs font-medium tracking-wide text-sky-200/60 sm:block">Local weather, clearly.</p>
+              </div>
             </div>
-          </div>
 
-          <div className="flex items-center gap-2">
-            <div role="group" aria-label="Temperature unit" className="flex rounded-xl border border-white/10 bg-white/[0.05] p-0.5">
-              {['c', 'f'].map((u) => (
-                <button
-                  key={u}
-                  type="button"
-                  onClick={() => u !== unit && toggleUnit()}
-                  aria-pressed={unit === u}
-                  className={`rounded-[10px] px-3 py-1.5 text-sm font-semibold transition ${
-                    unit === u ? 'bg-white text-slate-950 shadow-sm' : 'text-slate-300 hover:text-white'
-                  }`}
-                >
-                  °{u.toUpperCase()}
-                </button>
-              ))}
+            <div className="flex shrink-0 items-center gap-2">
+              <div
+                role="group"
+                aria-label="Temperature unit"
+                className="flex rounded-xl border border-sky-200/15 bg-[#06142f]/70 p-0.5 backdrop-blur"
+              >
+                {['c', 'f'].map((u) => (
+                  <button
+                    key={u}
+                    type="button"
+                    onClick={() => u !== unit && toggleUnit()}
+                    aria-pressed={unit === u}
+                    className={`rounded-[10px] px-3 py-1.5 text-sm font-bold transition ${
+                      unit === u
+                        ? 'bg-linear-to-br from-sky-200 to-cyan-200 text-slate-950 shadow-[0_2px_12px_rgba(56,189,248,0.4)]'
+                        : 'text-sky-100/70 hover:text-white'
+                    }`}
+                  >
+                    °{u.toUpperCase()}
+                  </button>
+                ))}
+              </div>
+              <button
+                type="button"
+                onClick={refreshWeather}
+                disabled={weather.refreshing || weather.status === 'loading' || !location}
+                aria-label="Refresh weather"
+                className="btn-glass px-3 py-2 text-sm"
+              >
+                <UiIcon
+                  name="refresh"
+                  className={`h-4 w-4 ${weather.refreshing || weather.status === 'loading' ? 'animate-spin' : ''}`}
+                />
+                <span className="hidden sm:inline">Refresh</span>
+              </button>
             </div>
-            <button
-              type="button"
-              onClick={refreshWeather}
-              disabled={weather.refreshing || weather.status === 'loading' || !location}
-              aria-label="Refresh weather"
-              className="inline-flex items-center gap-2 rounded-xl border border-white/10 bg-white/[0.05] px-3 py-2 text-sm font-semibold text-slate-200 transition hover:bg-white/10 hover:text-white disabled:opacity-50"
-            >
-              <UiIcon name="refresh" className={`h-4 w-4 ${weather.refreshing || weather.status === 'loading' ? 'animate-spin' : ''}`} />
-              <span className="hidden sm:inline">Refresh</span>
-            </button>
-          </div>
           </div>
 
           <div className="mt-5 flex flex-col gap-3 sm:flex-row">
-          <div className="min-w-0 flex-1">
-            <SearchBar onSelect={handleSelectCity} />
+            <div className="min-w-0 flex-1">
+              <SearchBar onSelect={handleSelectCity} />
+            </div>
+            <button
+              type="button"
+              onClick={handleUseMyLocation}
+              disabled={locating}
+              className="inline-flex shrink-0 items-center justify-center gap-2 rounded-2xl bg-linear-to-r from-sky-300 via-cyan-300 to-sky-400 px-5 py-3.5 text-sm font-bold text-slate-950 shadow-[0_14px_36px_-16px_rgba(56,189,248,0.9)] transition hover:from-sky-200 hover:via-cyan-200 hover:to-sky-300 disabled:cursor-wait disabled:opacity-65"
+            >
+              {locating ? (
+                <span
+                  className="h-4 w-4 animate-spin rounded-full border-2 border-slate-950/70 border-t-transparent"
+                  aria-hidden="true"
+                />
+              ) : (
+                <UiIcon name="locate" className="h-4 w-4" />
+              )}
+              {locating ? 'Locating…' : 'Use my location'}
+            </button>
           </div>
-          <button
-            type="button"
-            onClick={handleUseMyLocation}
-            disabled={locating}
-            className="inline-flex shrink-0 items-center justify-center gap-2 rounded-2xl border border-white/10 bg-white/[0.07] px-5 py-3.5 text-sm font-semibold text-slate-100 transition hover:bg-white/[0.12] disabled:cursor-wait disabled:opacity-65"
-          >
-            {locating ? (
-              <span className="h-4 w-4 animate-spin rounded-full border-2 border-sky-300 border-t-transparent" aria-hidden="true" />
-            ) : (
-              <UiIcon name="locate" className="h-4 w-4 text-sky-300" />
-            )}
-            {locating ? 'Locating…' : 'Use my location'}
-          </button>
-        </div>
 
-        {notice && (
-          <p
-            role="status"
-            className="animate-fade-in mt-4 flex items-start gap-2.5 rounded-2xl border border-sky-300/25 bg-sky-400/10 px-4 py-3 text-sm leading-relaxed text-slate-100"
-          >
-            <UiIcon name="info" className="mt-0.5 h-4 w-4 shrink-0 text-sky-300" />
-            <span>{notice}</span>
-          </p>
-        )}
+          {notice && (
+            <p
+              role="status"
+              className="animate-fade-in mt-4 flex items-start gap-2.5 rounded-2xl border border-sky-300/20 bg-sky-400/[0.08] px-4 py-3 text-sm leading-relaxed text-slate-100 backdrop-blur"
+            >
+              <UiIcon name="info" className="mt-0.5 h-4 w-4 shrink-0 text-sky-300" />
+              <span>{notice}</span>
+            </p>
+          )}
         </header>
 
         {weather.status === 'loading' && hasData && (
-          <div className="mt-4 h-1 overflow-hidden rounded-full bg-white/10" role="progressbar" aria-label="Updating weather">
-            <div className="h-full w-1/3 animate-pulse rounded-full bg-sky-300" />
+          <div className="mt-4 h-1 overflow-hidden rounded-full bg-sky-200/10" role="progressbar" aria-label="Updating weather">
+            <div className="h-full w-1/3 animate-pulse rounded-full bg-linear-to-r from-sky-400 to-cyan-300" />
           </div>
         )}
 
-        <main className="mt-6 space-y-6" aria-busy={busy || weather.status === 'loading'}>
+        <main className="mt-7 space-y-5 sm:space-y-6" aria-busy={busy || weather.status === 'loading'}>
           {busy && <Skeleton />}
 
           {!busy && weather.status === 'error' && !hasData && (
@@ -303,7 +324,7 @@ export default function App() {
           )}
         </main>
 
-        <footer className="mt-12 space-y-1.5 border-t border-white/10 pt-5 text-xs leading-relaxed text-slate-400">
+        <footer className="mt-12 space-y-2 border-t border-sky-200/10 pt-5 text-xs leading-relaxed text-slate-400">
           <p>
             {providerCredit(weather.meta)}
             {weather.meta?.alerts_provider && weather.alerts?.available ? ` · Alerts by ${weather.meta.alerts_provider}` : ''}. Forecasts are

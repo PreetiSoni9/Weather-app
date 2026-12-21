@@ -62,12 +62,12 @@ function AlertCard({ alert, timeZone, index }) {
             <span className="group-open:hidden">View alert details</span>
             <span className="hidden group-open:inline">Hide details</span>
           </summary>
-          <div className="mt-3 space-y-3 border-t border-white/10 pt-3 text-sm leading-relaxed text-slate-200">
+          <div className="mt-3 space-y-3 border-t border-sky-200/10 pt-3 text-sm leading-relaxed text-slate-200">
             {alert.description && (
               <p className="whitespace-pre-line">{alert.description}</p>
             )}
             {alert.instruction && (
-              <div className="rounded-xl border border-white/10 bg-black/20 p-3">
+              <div className="rounded-xl border border-sky-200/10 bg-[#030d24]/45 p-3">
                 <p className="text-xs font-semibold tracking-wide text-slate-400 uppercase">What to do</p>
                 <p className="mt-1 whitespace-pre-line text-slate-100">{alert.instruction}</p>
               </div>
@@ -84,7 +84,7 @@ export function AlertsPanel({ alerts, timezone, loading }) {
     return (
       <section className="card animate-fade-in p-5" aria-label="Weather alerts">
         <p className="flex items-center gap-2 text-sm text-slate-300">
-          <span className="h-4 w-4 animate-spin rounded-full border-2 border-amber-300 border-t-transparent" aria-hidden="true" />
+          <span className="h-4 w-4 animate-spin rounded-full border-2 border-sky-300 border-t-transparent" aria-hidden="true" />
           Checking for official weather alerts…
         </p>
       </section>
@@ -127,7 +127,7 @@ export function AlertsPanel({ alerts, timezone, loading }) {
   if (alerts.available) {
     return (
       <section className="card flex items-start gap-3 p-5" aria-label="Weather alerts">
-        <span className="mt-0.5 rounded-xl bg-emerald-400/15 p-2 text-emerald-300">
+        <span className="mt-0.5 rounded-xl bg-emerald-400/10 p-2 text-emerald-300 ring-1 ring-emerald-300/20">
           <UiIcon name="shieldCheck" className="h-5 w-5" />
         </span>
         <div>
@@ -144,7 +144,7 @@ export function AlertsPanel({ alerts, timezone, loading }) {
   const notConfigured = alerts.coverage === 'not_configured';
   return (
     <section className="card flex items-start gap-3 p-5" aria-label="Weather alerts">
-      <span className="mt-0.5 rounded-xl bg-white/[0.06] p-2 text-slate-300">
+      <span className="mt-0.5 rounded-xl bg-sky-400/10 p-2 text-sky-300 ring-1 ring-sky-300/15">
         <UiIcon name="info" className="h-5 w-5" />
       </span>
       <div>
